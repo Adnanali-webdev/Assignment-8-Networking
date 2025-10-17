@@ -1,0 +1,194 @@
+Q1)
+Answer) 
+Purpose and Importance of the OSI Model
+
+The OSI (Open Systems Interconnection) model provides a standard framework that describes how data is transmitted between computers over a network.
+It helps in understanding, designing, and troubleshooting network systems by dividing communication into seven layers, each with specific functions.
+This layered approach ensures interoperability, modularity, and simplifies problem-solving.
+
+Layers of the OSI Model (with examples)
+
+1) Physical Layer – Transmits raw bits over a physical medium.
+Example: Cables, Hubs, NICs.
+
+2) Data Link Layer – Handles error detection and physical addressing.
+Example: Ethernet, Switches.
+
+3) Network Layer – Manages logical addressing and routing.
+Example: IP, Routers.
+
+4) Transport Layer – Provides reliable data transfer and flow control.
+Example: TCP, UDP.
+
+5) Session Layer – Establishes, manages, and terminates communication sessions.
+Example: Session management in video calls.
+
+6) Presentation Layer – Translates, encrypts, and compresses data.
+Example: SSL/TLS encryption.
+
+7) Application Layer – Provides network services to end users.
+Example: HTTP, FTP, SMTP.
+
+
+Q2)
+Answer)
+Purpose and Importance of the TCP/IP Model
+
+The TCP/IP (Transmission Control Protocol/Internet Protocol) model is a standard communication framework used for connecting network devices and enabling data exchange over the internet.
+Its purpose is to define how data should be packaged, addressed, transmitted, routed, and received between computers.
+
+Importance:
+
+- It is the foundation of the Internet and modern networking.
+- Ensures interoperability between different hardware and software systems.
+- Provides reliable communication through error checking and retransmission.
+- Simplifies network design and troubleshooting.
+
+| **Layer**                                | **Function**                                                                                                  | **Example Protocols / Devices**            |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| **1. Network Access Layer (Link Layer)** | Handles the physical transmission of data over network hardware. Defines how bits are sent across the medium. | Ethernet, Wi-Fi, MAC addresses, switches   |
+| **2. Internet Layer**                    | Responsible for logical addressing and routing packets across networks.                                       | IP (Internet Protocol), ICMP, ARP, Routers |
+| **3. Transport Layer**                   | Ensures reliable data transfer and flow control between devices.                                              | TCP, UDP                                   |
+| **4. Application Layer**                 | Provides network services and applications for users.                                                         | HTTP, FTP, SMTP, DNS                       |
+
+
+Q3)
+Answer)
+
+| **Feature**             | **OSI Model**                                                               | **TCP/IP Model**                                    |
+| ----------------------- | --------------------------------------------------------------------------- | --------------------------------------------------- |
+| **Full Form**           | Open Systems Interconnection                                                | Transmission Control Protocol / Internet Protocol   |
+| **Developed By**        | ISO (International Organization for Standardization)                        | ARPA (Advanced Research Projects Agency)            |
+| **Number of Layers**    | 7 Layers                                                                    | 4 Layers                                            |
+| **Layers**              | Application, Presentation, Session, Transport, Network, Data Link, Physical | Application, Transport, Internet, Network Access    |
+| **Approach**            | Theoretical model used for understanding and designing networks             | Practical model used for actual data transmission   |
+| **Focus**               | Describes how applications communicate over a network                       | Describes how data is transmitted over the internet |
+| **Protocol Dependency** | Protocol independent                                                        | Protocol specific (TCP, IP, UDP, etc.)              |
+| **Layer Functions**     | Each layer performs a specific function                                     | Some OSI layers are combined in TCP/IP              |
+| **Header Size**         | Larger (more overhead)                                                      | Smaller (less overhead)                             |
+| **Example Protocols**   | HTTP, FTP, TCP, IP, Ethernet (mapped across layers)                         | HTTP, TCP, IP, Ethernet                             |
+
+
+Q4)
+Answer)
+
+What is DNS?
+
+DNS (Domain Name System) is a naming system that translates human-readable domain names (like www.google.com) into IP addresses (like 142.250.190.78) that computers use to identify each other on a network.
+
+It acts like the phonebook of the internet, making it easier for users to access websites without remembering long numerical IP addresses.
+
+How DNS Resolves Domain Names
+
+The process of converting a domain name into an IP address is called DNS resolution.
+Here’s how it works step by step:
+
+1) User Request:
+You type a domain name (e.g., www.example.com) into your browser.
+
+2) DNS Query:
+The browser first checks its local cache for the IP address.
+
+3) Recursive Resolver:
+If not found, the request goes to a DNS resolver (usually provided by your ISP).
+
+4) Root Server:
+The resolver contacts a root DNS server, which directs it to the appropriate Top-Level Domain (TLD) server (e.g., .com).
+
+5) TLD Server:
+The TLD server directs the resolver to the authoritative DNS server for the specific domain.
+
+6) Authoritative Server:
+This server provides the actual IP address of the domain.
+
+7) Response to Browser:
+The resolver sends the IP address back to the browser, which then connects to the web server and loads the website.
+
+Q5)
+Answer) 
+HTTP Request and Response Model
+
+HTTP (HyperText Transfer Protocol) is the communication protocol used between a client (usually a web browser) and a web server.
+It follows a request–response model, where:
+
+- The client sends an HTTP request to the server asking for some resource (like a web page or image).
+- The server processes the request and sends back an HTTP response containing the requested data or an error message.
+
+1. HTTP Request
+
+An HTTP request consists of:
+
+- Request Line: Method, URL, and HTTP version (e.g., GET /index.html HTTP/1.1)
+- Headers: Additional info like browser type, accepted formats, etc.
+- Body: Optional data (used in POST requests).
+
+Example:
+GET /index.html HTTP/1.1
+Host: www.example.com
+User-Agent: Chrome
+
+2. HTTP Response
+
+An HTTP response consists of:
+
+- Status Line: Protocol version, status code, and message (e.g., HTTP/1.1 200 OK)
+- Headers: Information about the server and data type.
+- Body: The actual content (HTML, JSON, etc.).
+
+Example:
+HTTP/1.1 200 OK
+Content-Type: text/html
+Content-Length: 1200
+
+     ┌───────────────────────────┐
+     │       Web Browser         │
+     │     (HTTP Client)         │
+     └──────────┬────────────────┘
+                │
+                │  1️⃣  HTTP Request (GET /index.html)
+                ▼
+     ┌───────────────────────────┐
+     │        Web Server         │
+     │     (Hosts Website)       │
+     └──────────┬────────────────┘
+                │
+                │  2️⃣  HTTP Response (200 OK + Web Page)
+                ▼
+     ┌───────────────────────────┐
+     │   Browser Displays Page   │
+     └───────────────────────────┘
+
+
+Q6)
+Answer)
+What is CORS?
+
+CORS (Cross-Origin Resource Sharing) is a security feature implemented in web browsers that controls how web pages can request resources (like APIs or data) from a different domain (origin) than the one that served the web page.
+
+An origin is defined by a combination of protocol, domain, and port (e.g., https://example.com:443).
+
+Purpose of CORS
+
+The main purpose of CORS is to protect users and their data by preventing unauthorized cross-origin requests.
+It ensures that only trusted websites can access resources or APIs from another server.
+
+For example:
+If your web app (https://myapp.com) tries to fetch data from an API (https://api.example.com), the browser checks whether the API allows requests from myapp.com.
+If not, the browser blocks the request for security reasons.
+
+Why Developers Frequently Encounter CORS Errors
+
+Developers often see CORS errors during development because:
+
+1) Frontend and backend run on different origins — for example:
+
+- Frontend: http://localhost:3000
+- Backend: http://localhost:5000
+
+2) The server’s CORS policy does not explicitly allow the frontend origin.
+
+3) Missing or incorrect CORS headers such as:
+
+- Access-Control-Allow-Origin
+- Access-Control-Allow-Methods
+- Access-Control-Allow-Headers
